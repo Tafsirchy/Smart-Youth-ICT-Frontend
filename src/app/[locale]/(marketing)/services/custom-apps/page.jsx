@@ -9,7 +9,11 @@ export default async function CustomAppsPage() {
       revalidate: 60,
     });
     if (res.data) {
-      data = toServiceContent(res.data).landing;
+      const parsed = toServiceContent(res.data);
+      data = {
+        ...(parsed.landing || {}),
+        details: parsed.details || {},
+      };
     }
   } catch (err) {
     console.error("Failed to fetch custom apps data on server", err);
