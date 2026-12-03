@@ -9,7 +9,11 @@ export default async function EcommercePage() {
       revalidate: 60,
     });
     if (res.data) {
-      data = toServiceContent(res.data).landing;
+      const parsed = toServiceContent(res.data);
+      data = {
+        ...(parsed.landing || {}),
+        details: parsed.details || {},
+      };
     }
   } catch (err) {
     console.error("Failed to fetch ecommerce data on server", err);
