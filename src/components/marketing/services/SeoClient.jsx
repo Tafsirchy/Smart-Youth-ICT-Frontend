@@ -1,126 +1,115 @@
 "use client";
 
 import { useState } from "react";
-import {
-  IoSparklesOutline,
-  IoSearchOutline,
-  IoTrendingUpOutline,
-  IoCodeSlashOutline,
-  IoSpeedometerOutline,
-  IoShieldCheckmarkOutline,
-  IoDocumentTextOutline,
-  IoLayersOutline,
-  IoBarChartOutline,
-  IoGlobeOutline,
-  IoCheckmarkCircleOutline,
-  IoChevronDownOutline,
-  IoLogoWhatsapp,
-  IoCloseOutline,
-  IoArrowForwardOutline,
-} from "react-icons/io5";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { getIcon } from "@/lib/icons";
-
-/* â”€â”€â”€ Deliverables Icon Map â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-const DELIVERABLE_ICONS = [
-  IoDocumentTextOutline,
-  IoLayersOutline,
-  IoCodeSlashOutline,
-  IoSpeedometerOutline,
+import {
+  IoSearchOutline,
+  IoCheckmarkCircleOutline,
+  IoArrowForwardOutline,
+  IoRocketOutline,
   IoShieldCheckmarkOutline,
-  IoBarChartOutline,
-];
+} from "react-icons/io5";
+import { getIcon } from "@/lib/icons";
+import ServiceTechnicalSpecsSection from "@/components/marketing/services/ServiceTechnicalSpecsSection";
+import ServiceFaqAccordion from "@/components/marketing/services/ServiceFaqAccordion";
+import ServiceConsultationModal from "@/components/marketing/services/ServiceConsultationModal";
+import ServiceCtaSection from "@/components/marketing/services/ServiceCtaSection";
 
 export default function SeoClient({ content }) {
+  const [showModal, setShowModal] = useState(false);
+
   const cmsLanding = content?.landing || {};
   const hero = cmsLanding?.hero || {};
   const sections = cmsLanding?.sections || {};
   const cta = cmsLanding?.cta || {};
 
-  const metricsData = sections.metrics || [];
+  const metricsData = sections.metrics || [
+    { value: "100-Point", label: "Deep Technical Crawl" },
+    { value: "JSON-LD", label: "Schema Graph Validated" },
+    { value: "90+", label: "Core Web Vitals Benchmark" },
+    { value: "100%", label: "Google Helpful Content Safe" },
+  ];
   const pillarsData = sections.pillars || [];
-  const deliverablesData = sections.deliverables || [];
   const pricingData = sections.pricing || [];
   const faqsData = sections.faqs || [];
-
-  const [openFaq, setOpenFaq] = useState(null);
-  const [showModal, setShowModal] = useState(false);
 
   if (!content) return null;
 
   return (
-    <section className="min-h-screen bg-white flex flex-col relative selection:bg-brand-pink selection:text-white">
+    <section className="min-h-screen bg-white flex flex-col relative selection:bg-emerald-500 selection:text-white">
       {/* Background Dot Texture */}
-      <div className="fixed inset-0 bg-[radial-gradient(#0F172A08_1px,transparent_1px)] [background-size:22px_22px] pointer-events-none z-0" />
+      <div className="fixed inset-0 bg-[radial-gradient(#0F172A08_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none z-0" />
 
       <div className="relative z-10 flex flex-col flex-1">
-        {/* â”€â”€ Minimized Hero â”€â”€ */}
+        {/* ── Block 1: Precision Hero ── */}
         <div className="border-b border-slate-100 bg-white/70 backdrop-blur-sm">
-          <div className="container-custom pt-12 sm:pt-18 pb-8 flex flex-col items-center text-center gap-3 max-w-3xl mx-auto">
+          <div className="container-custom pt-8 sm:pt-12 pb-6 flex flex-col items-center text-center gap-2.5 max-w-3xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FF2C6D]/8 border border-[#FF2C6D]/25 text-[#FF2C6D] text-[10px] font-black uppercase tracking-widest rounded-full leading-[1.4]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-black uppercase tracking-widest rounded-full leading-[1.4]"
             >
-              <span className="h-1.5 w-1.5 bg-[#FF2C6D] rounded-full shrink-0 animate-pulse" />
-              {hero.badge || "Search Engine Optimization & Authority"}
+              <span className="h-1.5 w-1.5 bg-emerald-500 rounded-full shrink-0" />
+              {hero.badge || "Search Authority Architecture"}
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08 }}
-              className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-[1.2]"
+              transition={{ delay: 0.06 }}
+              className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-[1.2] m-0"
             >
-              SEO Optimization & <span className="text-[#FF2C6D]">Search Dominance</span>
+              Search Engine &amp; <span className="text-emerald-600">Technical SEO</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              className="text-slate-500 text-sm md:text-base leading-relaxed max-w-4xl font-normal"
+              transition={{ delay: 0.12 }}
+              className="text-slate-500 text-xs sm:text-sm leading-[1.6] max-w-xl font-normal m-0"
             >
-              <span className="md:block md:whitespace-nowrap">We don&apos;t chase algorithms; we engineer structural authority. Our enterprise SEO</span>
-              <span className="md:block md:whitespace-nowrap">framework combines deep technical architecture, Core Web Vitals optimization,</span>
-              <span className="md:block md:whitespace-nowrap">semantic topical clusters, and high-impact digital PR to secure permanent top rankings.</span>
+              {hero.description ||
+                "Zero-penalty technical SEO, schema graph architecture, and semantic topical cluster strategies designed for sustainable organic supremacy."}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22 }}
+              transition={{ delay: 0.18 }}
               className="flex flex-wrap items-center justify-center gap-3 pt-2"
             >
               <button
+                type="button"
                 onClick={() => setShowModal(true)}
-                className="px-6 py-2.5 bg-[#FF2C6D] text-white font-bold hover:bg-[#e0285f] transition-colors shadow-sm uppercase tracking-wider text-xs rounded-lg min-h-[42px]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer leading-[1.4]"
               >
-                Initialize SEO Audit
+                <span>Consult SEO Architect</span>
+                <IoArrowForwardOutline size={14} />
               </button>
               <Link
-                href="/en/services/seo/details"
-                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#10B981] hover:text-[#FF2C6D] transition-colors py-2 px-3"
+                href="/services"
+                className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-slate-600 hover:text-emerald-600 transition-colors leading-[1.4] py-2 px-3"
               >
-                Technical Details <IoArrowForwardOutline />
+                <span>All Architecture Suites</span>
+                <IoArrowForwardOutline size={13} />
               </Link>
             </motion.div>
           </div>
         </div>
 
-        {/* â”€â”€ Key Highlights Strip â”€â”€ */}
+        {/* ── Block 2: Authority Metric Strip ── */}
         {metricsData.length > 0 && (
           <div className="border-b border-slate-100 bg-slate-50/80">
-            <div className="container-custom py-3.5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center divide-x divide-slate-200/60">
+            <div className="container-custom py-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center divide-x divide-slate-200/60">
                 {metricsData.map((item, idx) => (
                   <div key={idx} className="px-2">
-                    <p className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.1]">
-                      {item.value || item.t}
+                    <p className="text-lg sm:text-xl font-black text-slate-900 leading-[1.1] m-0">
+                      {item.value}
                     </p>
-                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">
-                      {item.label || item.d}
+                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5 leading-[1.4] m-0">
+                      {item.label}
                     </p>
                   </div>
                 ))}
@@ -129,179 +118,142 @@ export default function SeoClient({ content }) {
           </div>
         )}
 
-        {/* â”€â”€ Capability Pillars (Search DNA) â”€â”€ */}
+        {/* ── Block 3: Solutions Architecture / Search DNA Pillars ── */}
         {pillarsData.length > 0 && (
-          <div className="container-custom py-10 sm:py-14">
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5 leading-[1.4]">
-                Search Authority DNA
-              </h2>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2]">
+          <div className="container-custom py-8 sm:py-10">
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 leading-[1.4] block mb-1">
+                Search DNA
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2] m-0">
                 Pillars of Organic Dominance
+              </h2>
+              <p className="text-slate-500 text-xs sm:text-sm leading-[1.6] max-w-lg mx-auto m-0 mt-1 font-normal">
+                Technical crawlers, semantic topical mapping, and structured schema graphs engineered for rankings.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-5xl mx-auto">
               {pillarsData.map((pillar, i) => (
-                <div
+                <motion.div
                   key={i}
-                  className="bg-white border border-slate-200/80 hover:border-[#FF2C6D]/40 hover:shadow-lg transition-all rounded-xl p-6 relative flex flex-col group overflow-hidden"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ delay: i * 0.05, duration: 0.3 }}
+                  className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs transition-colors"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF2C6D] to-[#10B981] opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                  <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-100 text-slate-800 flex items-center justify-center text-xl mb-4 group-hover:bg-[#FF2C6D]/10 group-hover:text-[#FF2C6D] transition-colors shrink-0">
-                    {getIcon(pillar.icon) || <IoSearchOutline />}
+                  <div>
+                    <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center text-base mb-2.5 shrink-0">
+                      {getIcon(pillar.icon) || <IoSearchOutline />}
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900 mb-1 leading-[1.3] m-0">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-slate-500 text-xs leading-[1.6] m-0 mb-3">
+                      {pillar.desc}
+                    </p>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-slate-500 text-sm leading-[1.6] flex-1 mb-4">
-                    {pillar.desc}
-                  </p>
-
                   {pillar.highlights?.length > 0 && (
-                    <ul className="space-y-1.5 pt-3 border-t border-slate-100">
+                    <ul className="space-y-1 pt-2.5 border-t border-slate-100 m-0 p-0 list-none">
                       {pillar.highlights.map((h, hi) => (
-                        <li key={hi} className="flex items-start gap-1.5 text-xs text-slate-600 font-medium">
-                          <IoCheckmarkCircleOutline className="text-[#10B981] shrink-0 mt-0.5 text-sm" />
+                        <li key={hi} className="flex items-start gap-1.5 text-[11px] text-slate-600 font-medium leading-[1.4]">
+                          <IoCheckmarkCircleOutline className="text-emerald-600 shrink-0 mt-0.5 text-xs" />
                           <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         )}
 
-        {/* â”€â”€ Deliverables â”€â”€ */}
-        {deliverablesData.length > 0 && (
-          <div className="border-t border-b border-slate-100 bg-slate-50/60 py-10">
-            <div className="container-custom">
-              <div className="text-center max-w-xl mx-auto mb-8">
-                <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5 leading-[1.4]">
-                  Optimization Suite
-                </h2>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2]">
-                  Production Deliverables
-                </p>
-              </div>
+        {/* ── Blocks 4, 5, 6: Technical Specs, Phases & Deliverables ── */}
+        <ServiceTechnicalSpecsSection
+          manifest={content?.details?.sections?.manifest || []}
+          roi={content?.details?.sections?.roi || []}
+          checklist={content?.details?.sections?.checklist || []}
+          phases={content?.details?.sections?.phases || []}
+          extraInfo={content?.details?.sections?.extraInfo || {}}
+        />
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {deliverablesData.map((d, di) => {
-                  const Icon = DELIVERABLE_ICONS[di % DELIVERABLE_ICONS.length];
-                  return (
-                    <div
-                      key={di}
-                      className="bg-white border border-slate-200/80 rounded-xl p-5 hover:border-slate-300 transition-colors flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center text-lg mb-3 shrink-0">
-                          <Icon />
-                        </div>
-                        <h3 className="text-sm font-bold text-slate-900 mb-1.5 leading-snug">
-                          {d.title}
-                        </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                          {d.desc}
-                        </p>
-                      </div>
-
-                      {d.formats?.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
-                          {d.formats.map((f, fi) => (
-                            <span
-                              key={fi}
-                              className="text-[10px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium"
-                            >
-                              {f}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* â”€â”€ Pricing Tiers â”€â”€ */}
+        {/* ── Block 7: Transparent Engagement & Pricing Models ── */}
         {pricingData.length > 0 && (
-          <div className="container-custom py-12 sm:py-16">
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5 leading-[1.4]">
-                Investment Tiers
+          <div id="pricing" className="container-custom py-8 sm:py-10 border-t border-slate-100">
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 leading-[1.4] block mb-1">
+                SEO Tiers
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2] m-0">
+                Transparent Pricing, Organic Return
               </h2>
-              <p className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2]">
-                Transparent Pricing, Built for Organic Dominance
+              <p className="text-slate-500 text-xs sm:text-sm leading-[1.6] max-w-lg mx-auto m-0 mt-1 font-normal">
+                Technical crawlers, on-page optimization, backlink outreach, and monthly rank tracking dashboards.
               </p>
             </div>
 
-            <div className="grid lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {pricingData.map((tier, ti) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+              {pricingData.map((tier, idx) => (
                 <div
-                  key={ti}
-                  className={`rounded-2xl p-6 sm:p-7 border flex flex-col justify-between relative transition-all ${
+                  key={idx}
+                  className={`bg-white rounded-xl p-5 border flex flex-col justify-between transition-colors ${
                     tier.popular
-                      ? "bg-slate-900 border-[#FF2C6D] text-white shadow-xl shadow-pink-500/10 ring-1 ring-[#FF2C6D]"
-                      : "bg-white border-slate-200 text-slate-900 shadow-sm"
+                      ? "border-emerald-500/80 shadow-md ring-1 ring-emerald-500/20"
+                      : "border-slate-200/90 hover:border-slate-300 shadow-xs"
                   }`}
                 >
-                  {tier.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="bg-[#FF2C6D] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                        Recommended
-                      </span>
-                    </div>
-                  )}
-
                   <div>
-                    <div className="mb-4">
-                      <h3 className={`text-base font-black ${tier.popular ? "text-white" : "text-slate-900"}`}>
+                    <div className="flex flex-col items-center text-center gap-1 mb-2">
+                      {tier.popular && (
+                        <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full leading-[1.3] mb-1">
+                          Recommended
+                        </span>
+                      )}
+                      <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider leading-[1.3] m-0">
                         {tier.tier}
                       </h3>
-                      <p className={`text-xs mt-1 ${tier.popular ? "text-slate-400" : "text-slate-500"}`}>
-                        {tier.target}
-                      </p>
                     </div>
+                    <p className="text-[11px] text-slate-500 m-0 mb-2 leading-[1.4] text-center">
+                      {tier.target}
+                    </p>
 
-                    <div className="mb-5 pb-5 border-b border-slate-200/20">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl font-black leading-none">{tier.price}</span>
-                        <span className={`text-xs ${tier.popular ? "text-slate-400" : "text-slate-500"}`}>
+                    <div className="mb-3 text-center">
+                      <span className="text-2xl font-black text-slate-900 leading-[1]">
+                        {tier.price}
+                      </span>
+                      {tier.priceLocal && (
+                        <span className="text-[11px] font-semibold text-slate-400 ml-1">
                           / {tier.priceLocal}
                         </span>
-                      </div>
-                      <p className={`text-[11px] font-bold uppercase tracking-wider mt-1.5 ${tier.popular ? "text-[#FF2C6D]" : "text-slate-400"}`}>
-                        {tier.duration}
-                      </p>
+                      )}
                     </div>
 
-                    <ul className="space-y-2.5 mb-6">
-                      {(tier.features || []).map((f, fi) => (
-                        <li key={fi} className="flex items-start gap-2 text-xs leading-relaxed">
-                          <IoCheckmarkCircleOutline className="text-[#10B981] shrink-0 mt-0.5 text-sm" />
-                          <span className={tier.popular ? "text-slate-300" : "text-slate-600"}>
-                            {f}
-                          </span>
-                        </li>
+                    <div className="border-t border-slate-100 pt-3 flex flex-col gap-1.5 mb-4">
+                      {tier.features?.map((feature, fIdx) => (
+                        <div
+                          key={fIdx}
+                          className="flex items-start gap-1.5 text-xs text-slate-600 leading-[1.5]"
+                        >
+                          <IoCheckmarkCircleOutline className="text-emerald-600 text-sm shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setShowModal(true)}
-                    className={`w-full py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors min-h-[42px] ${
+                    className={`w-full py-2.5 px-3 rounded-lg font-bold uppercase tracking-wider text-xs transition-colors cursor-pointer text-center leading-[1.4] ${
                       tier.popular
-                        ? "bg-[#FF2C6D] text-white hover:bg-[#e0285f] shadow-md shadow-pink-500/20"
+                        ? "bg-emerald-600 text-white hover:bg-emerald-700"
                         : "bg-slate-900 text-white hover:bg-slate-800"
                     }`}
                   >
-                    Select Tier
+                    Select {tier.tier}
                   </button>
                 </div>
               ))}
@@ -309,188 +261,46 @@ export default function SeoClient({ content }) {
           </div>
         )}
 
-        {/* â”€â”€ FAQs Accordion â”€â”€ */}
-        {faqsData.length > 0 && (
-          <div className="border-t border-slate-100 bg-slate-50/50 py-12">
-            <div className="container-custom max-w-3xl">
-              <div className="text-center mb-8">
-                <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1.5 leading-[1.4]">
-                  Clarity
-                </h2>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 leading-[1.2]">
-                  Frequently Asked Questions
-                </p>
-              </div>
+        {/* ── Block 8: Objection-Clearing FAQs Accordion ── */}
+        <ServiceFaqAccordion faqs={faqsData} />
 
-              <div className="space-y-3">
-                {faqsData.map((faq, fi) => {
-                  const isOpen = openFaq === fi;
-                  return (
-                    <div
-                      key={fi}
-                      className="bg-white border border-slate-200/80 rounded-xl overflow-hidden transition-colors"
-                    >
-                      <button
-                        onClick={() => setOpenFaq(isOpen ? null : fi)}
-                        className="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left font-bold text-slate-900 hover:text-[#FF2C6D] transition-colors text-sm"
-                      >
-                        <span>{faq.q}</span>
-                        <IoChevronDownOutline
-                          className={`text-base text-slate-400 shrink-0 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#FF2C6D]" : ""
-                          }`}
-                        />
-                      </button>
-
-                      <AnimatePresence>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="px-4 sm:px-5 pb-5 pt-1 text-slate-500 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                              {faq.a}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* â”€â”€ Compact CTA Banner â”€â”€ */}
-        <div className="container-custom py-10">
-          <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-center text-white relative overflow-hidden max-w-4xl mx-auto shadow-xl">
-            <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center gap-3">
-              <p className="text-[10px] font-black tracking-widest text-[#FF2C6D] uppercase">
-                {cta.badge || "Sustainable Organic Growth"}
-              </p>
-              <h2 className="text-xl sm:text-2xl font-black leading-tight text-white">
-                {cta.title || "Stop Playing Catch Up. Command the First Page."}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
-                {cta.desc || "Schedule an enterprise technical audit. We will inspect your crawl architecture, Core Web Vitals, and topical coverage gaps."}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  onClick={() => setShowModal(true)}
-                  className="px-6 py-2.5 bg-[#FF2C6D] hover:bg-[#e0285f] text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors min-h-[42px] shadow-sm"
-                >
-                  Schedule Free Audit
-                </button>
-                <a
-                  href="https://wa.me/8801700000000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors min-h-[42px]"
-                >
-                  <IoLogoWhatsapp className="text-emerald-400 text-sm" />
-                  Chat on WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* ── Block 9: Eye-Smoothing Discovery CTA Section ── */}
+        <ServiceCtaSection
+          badge="Technical SEO Architecture"
+          title={cta.title || "Ready to Dominate Search Rankings Organically?"}
+          subtitle={cta.subtitle || "Schedule a 100-point technical SEO audit with our senior search architect to capture qualified organic pipeline."}
+          buttonText="Consult SEO Architect"
+          secondaryText="Explore All Services"
+          secondaryHref="/services"
+          onConsult={() => setShowModal(true)}
+        />
       </div>
 
-      {/* â”€â”€ Consultation Modal â”€â”€ */}
-      <AnimatePresence>
-        {showModal && (
-          <div className="fixed inset-0 z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowModal(false)}
-              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full border border-slate-100 max-h-[90vh] overflow-y-auto my-auto"
-            >
-              <button
-                onClick={() => setShowModal(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
-                aria-label="Close"
-              >
-                <IoCloseOutline className="text-2xl" />
-              </button>
+      {/* ── Universal Consultation Modal ── */}
+      <ServiceConsultationModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        serviceTitle="Search Engine & Technical SEO"
+      />
 
-              <div className="mb-5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-pink-50 text-[#FF2C6D] rounded text-[10px] font-black uppercase tracking-wider mb-2">
-                  <IoSparklesOutline /> SEO Consultation
-                </div>
-                <h3 className="text-lg font-black text-slate-900">
-                  Initialize Technical SEO Audit
-                </h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Connect with our search architecture team. We analyze your website and reply within 2 hours.
-                </p>
-              </div>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert("Thank you! Our search architecture team will review your website and contact you shortly.");
-                  setShowModal(false);
-                }}
-                className="space-y-3 text-xs"
-              >
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Your Name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Enter your name"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF2C6D] text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Website URL</label>
-                  <input
-                    type="url"
-                    required
-                    placeholder="https://example.com"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF2C6D] text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Business Email</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="name@company.com"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF2C6D] text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Primary Objective</label>
-                  <textarea
-                    rows={3}
-                    placeholder="Describe your current organic rankings or traffic goals..."
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF2C6D] text-slate-900 resize-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full py-2.5 bg-[#FF2C6D] hover:bg-[#e0285f] text-white font-bold uppercase tracking-wider text-xs rounded-lg transition-colors mt-2"
-                >
-                  Submit Audit Request
-                </button>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* ── Mobile Sticky Bar ── */}
+      <div className="sticky bottom-0 left-0 w-full p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50 md:hidden flex items-center justify-between shadow-[0_-8px_30px_rgba(0,0,0,0.06)] pb-[max(0.75rem,env(safe-area-inset-bottom))] mt-auto">
+        <div className="flex flex-col gap-0.5">
+          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-[1.2] m-0">
+            Technical SEO
+          </p>
+          <p className="text-slate-900 font-bold text-xs leading-[1.2] m-0">
+            Audit Rankings
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowModal(true)}
+          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer leading-[1.4]"
+        >
+          Book Now
+        </button>
+      </div>
     </section>
   );
 }
