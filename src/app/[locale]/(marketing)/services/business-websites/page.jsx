@@ -9,7 +9,11 @@ export default async function BusinessWebsitesPage() {
       revalidate: 60,
     });
     if (res.data) {
-      data = toServiceContent(res.data).landing;
+      const parsed = toServiceContent(res.data);
+      data = {
+        ...(parsed.landing || {}),
+        details: parsed.details || {},
+      };
     }
   } catch (err) {
     console.error("Failed to load business data on server", err);
