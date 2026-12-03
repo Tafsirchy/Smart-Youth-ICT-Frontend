@@ -105,7 +105,6 @@ export const NAVIGATION_CONFIG = {
     { href: '/super/cms/services/erp-crm',            Icon: HiChartBar,     label: 'ERP / CRM / POS', category: 'Web & Software' },
 
     // Design & Marketing
-    { href: '/super/cms/services/branding',           Icon: HiSparkles,      label: 'Branding', category: 'Design & Marketing' },
     { href: '/super/cms/services/ui-ux',               Icon: HiCollection,    label: 'UI/UX Design', category: 'Design & Marketing' },
     { href: '/super/cms/services/social-creatives',   Icon: HiAnnotation,    label: 'Social Creatives', category: 'Design & Marketing' },
     { href: '/super/cms/services/facebook-ads',       Icon: HiLightningBolt, label: 'Facebook Ads', category: 'Design & Marketing' },
