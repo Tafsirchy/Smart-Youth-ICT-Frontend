@@ -125,7 +125,6 @@ export const serviceColumns = [
     iconTheme: "bg-purple-100 text-purple-600",
     icon: "🎨",
     items: [
-      { label: "Logo & Brand Identity", href: "/services/branding" },
       { label: "UI/UX Design", href: "/services/ui-ux" },
       { label: "Social Media Creatives", href: "/services/social-creatives" },
       { label: "Facebook Ads Management", href: "/services/facebook-ads" },
